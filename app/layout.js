@@ -1,3 +1,4 @@
+
 import { Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import "./globals.css";
@@ -16,13 +17,20 @@ const geistMono = Geist_Mono({
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: SITE_NAME,
+
+  verification: {
+    google: "MjxKntZGo1L3JlT7ja11NxJ-ciKVuS91Yjpla9lhguw",
+  },
+
   title: {
     default:
       "PayCalcify — Free U.S. Hourly, Salary, Overtime & Work Hours Calculators",
     template: "%s",
   },
+
   description:
     "Free U.S. wage, salary, overtime, work hours, time card, weekly, and biweekly gross pay calculators for hourly workers, employees, freelancers, and job seekers.",
+
   keywords: [
     "pay calculator",
     "hourly to salary calculator",
@@ -34,6 +42,7 @@ export const metadata = {
     "biweekly pay calculator",
     "US wage converter",
   ],
+
   robots: {
     index: true,
     follow: true,
@@ -44,6 +53,7 @@ export const metadata = {
       "max-snippet": -1,
     },
   },
+
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -53,6 +63,7 @@ export const metadata = {
     ],
     apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
   },
+
   manifest: "/manifest.webmanifest",
 };
 
@@ -68,10 +79,3 @@ export default function RootLayout({ children }) {
     </html>
   );
 }
-export const metadata = {
-  // তোমার আগের metadata অপরিবর্তিত রাখবে
-
-  verification: {
-    google: "YOUR_UNIQUE_CODE",
-  },
-};
