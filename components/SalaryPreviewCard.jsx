@@ -1,4 +1,5 @@
-import { Calculator, Clock, DollarSign, Info } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Calculator, Clock, DollarSign, Info } from "lucide-react";
 import { SAMPLE_PREVIEW_DATA } from "@/data/calculators";
 
 export default function SalaryPreviewCard() {
@@ -23,7 +24,9 @@ export default function SalaryPreviewCard() {
             <p className="text-sm font-semibold text-[#0B1F3A]">
               {SAMPLE_PREVIEW_DATA.modeLabel}
             </p>
-            <p className="text-xs text-slate-500">U.S. Standard Gross Pay Model</p>
+            <p className="text-xs text-slate-500">
+              U.S. 2,080-Hour Gross Pay Preview
+            </p>
           </div>
         </div>
         <span className="inline-flex items-center gap-1.5 rounded-full bg-sky-50 px-3 py-1 text-xs font-semibold text-blue-700 ring-1 ring-blue-200/80">
@@ -96,16 +99,24 @@ export default function SalaryPreviewCard() {
         ))}
       </div>
 
-      {/* Honest Phase 1 preview note */}
-      <div className="mt-4 flex items-start gap-2 rounded-xl bg-slate-50 px-3.5 py-2.5 text-xs text-slate-600 ring-1 ring-slate-200/70">
-        <Info
-          className="mt-0.5 h-4 w-4 shrink-0 text-blue-600"
-          aria-hidden="true"
-        />
-        <p>
-          Showing realistic sample figures before taxes. Interactive inputs and
-          custom pay calculations are arriving in the next phase.
-        </p>
+      {/* Actionable preview note */}
+      <div className="mt-4 flex flex-col justify-between gap-2.5 rounded-xl bg-slate-50 px-3.5 py-3 text-xs text-slate-600 ring-1 ring-slate-200/70 sm:flex-row sm:items-center">
+        <div className="flex items-start gap-2">
+          <Info
+            className="mt-0.5 h-4 w-4 shrink-0 text-blue-600"
+            aria-hidden="true"
+          />
+          <p>
+            Sample pre-tax gross pay. Customize your own rate, hours, and weeks.
+          </p>
+        </div>
+        <Link
+          href="/calculators/hourly-to-salary"
+          className="inline-flex shrink-0 items-center gap-1 font-semibold text-[#2563EB] transition-colors hover:text-[#102B4C]"
+        >
+          Open Calculator
+          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </Link>
       </div>
     </div>
   );

@@ -10,12 +10,20 @@ import {
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import SalaryToHourlyCalculator from "@/components/SalaryToHourlyCalculator";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "Salary to Hourly Calculator - Free Salary Converter | PayCalcify",
   description:
-    "Convert your annual salary into an hourly wage, weekly pay, biweekly pay and monthly earnings with PayCalcify's free salary to hourly calculator.",
-};
+    "Convert your annual salary into an hourly wage, weekly pay, biweekly pay, and monthly gross earnings with PayCalcify's free U.S. salary to hourly calculator.",
+  path: "/calculators/salary-to-hourly",
+  keywords: [
+    "salary to hourly calculator",
+    "annual salary to hourly rate",
+    "52000 a year is how much an hour",
+    "salary paycheck breakdown",
+  ],
+});
 
 const FORMULAS = [
   {
@@ -198,14 +206,19 @@ export default function SalaryToHourlyPage() {
             <div className="max-w-2xl">
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
                 <BookOpen className="h-4 w-4" aria-hidden="true" />
-                Methodology
+                Guide &amp; Methodology
               </div>
               <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#102B4C] sm:text-3xl">
                 How to Calculate Hourly Pay from an Annual Salary
               </h2>
               <p className="mt-3 text-base text-slate-600">
-                Each figure below represents estimated gross earnings before
-                taxes and deductions. Daily Pay assumes a five-day workweek.
+                Enter your annual gross salary, expected weekly work hours, and
+                paid weeks per year—or select a preset for Full-Time (40h/52w),
+                Part-Time (25h/52w), or 50 Weeks. Comparing an exempt salary
+                against your actual weekly hours helps you evaluate true hourly
+                value across job offers. All figures represent gross earnings
+                before taxes and deductions, and Daily Pay assumes a five-day
+                workweek.
               </p>
             </div>
 

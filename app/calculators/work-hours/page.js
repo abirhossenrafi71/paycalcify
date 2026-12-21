@@ -9,12 +9,20 @@ import {
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import WorkHoursCalculator from "@/components/WorkHoursCalculator";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "Work Hours Calculator - Free Time and Hours Calculator | PayCalcify",
   description:
-    "Calculate your total working hours, unpaid breaks and net shift duration with PayCalcify's free work hours calculator.",
-};
+    "Calculate your total working hours, subtract unpaid meal breaks, handle overnight shifts, and convert shift duration to decimal hours with PayCalcify.",
+  path: "/calculators/work-hours",
+  keywords: [
+    "work hours calculator",
+    "shift hours calculator",
+    "hours and minutes to decimal hours",
+    "overnight shift calculator",
+  ],
+});
 
 const FORMULAS = [
   {
@@ -178,6 +186,16 @@ export default function WorkHoursPage() {
                     aria-hidden="true"
                   />
                   Time Card Calculator
+                </Link>
+                <Link
+                  href="/calculators/weekly-pay"
+                  className="inline-flex items-center gap-2 rounded-xl border border-blue-200/80 bg-white px-3.5 py-2 text-xs font-semibold text-[#102B4C] shadow-xs transition-colors hover:border-[#2563EB]/50 hover:bg-blue-50/60 hover:text-[#2563EB]"
+                >
+                  <ArrowRightLeft
+                    className="h-3.5 w-3.5 text-[#2563EB]"
+                    aria-hidden="true"
+                  />
+                  Weekly Pay Calculator
                 </Link>
               </div>
             </div>

@@ -9,13 +9,54 @@ import {
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import TimeCardCalculator from "@/components/TimeCardCalculator";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title:
     "Time Card Calculator - Free Weekly Timesheet & Pay Calculator | PayCalcify",
   description:
-    "Log daily clock-in and clock-out shifts, deduct unpaid breaks, and calculate total weekly hours, overtime, and estimated gross pay with PayCalcify's free time card calculator.",
-};
+    "Log daily clock-in and clock-out shifts across Monday–Sunday, deduct unpaid breaks, support split or overnight shifts, and calculate weekly gross pay with PayCalcify.",
+  path: "/calculators/time-card",
+  keywords: [
+    "time card calculator",
+    "weekly timesheet calculator",
+    "clock in clock out calculator",
+    "split shift hours calculator",
+  ],
+});
+
+const EXAMPLE_ROWS = [
+  {
+    label: "Monday–Thursday (4 days)",
+    math: "8.50h − 0.50h break each",
+    result: "32.00 hrs",
+  },
+  {
+    label: "Friday Split Shifts (2 shifts)",
+    math: "8:00–12:00 (4h) + 1:00–5:00 (4h)",
+    result: "8.00 hrs",
+  },
+  {
+    label: "Saturday Morning Shift",
+    math: "9:00 AM–1:00 PM (0m break)",
+    result: "4.00 hrs",
+  },
+  {
+    label: "Regular Pay (40 hrs @ $22.00/hr)",
+    math: "40.00 × $22.00",
+    result: "$880.00",
+  },
+  {
+    label: "Overtime Pay (4 hrs @ $33.00/hr)",
+    math: "4.00 × ($22.00 × 1.5)",
+    result: "$132.00",
+  },
+  {
+    label: "Total Weekly Gross Pay",
+    math: "$880.00 + $132.00",
+    result: "$1,012.00",
+  },
+];
 
 const INSTRUCTIONS = [
   {
@@ -211,8 +252,70 @@ export default function TimeCardPage() {
           </div>
         </section>
 
-        {/* Frequently Asked Questions */}
+        {/* Worked Example Section */}
         <section className="border-t border-slate-100 bg-[#F8FAFC] py-16 sm:py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-sm">
+              <div className="grid lg:grid-cols-12">
+                <div className="bg-[#102B4C] p-8 text-white sm:p-10 lg:col-span-5">
+                  <span className="inline-flex rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-cyan-300 ring-1 ring-white/15">
+                    Worked Example
+                  </span>
+                  <h2 className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">
+                    44-Hour Split-Shift Weekly Timesheet
+                  </h2>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+                    Suppose an hourly worker earning{" "}
+                    <strong className="text-white">$22.00 per hour</strong>{" "}
+                    logs 8 net hours Monday–Thursday, works two 4-hour split
+                    shifts on Friday, and works a 4-hour Saturday shift with a
+                    40-hour weekly overtime threshold at 1.5×.
+                  </p>
+                  <div className="mt-6 rounded-2xl bg-white/10 p-4 ring-1 ring-white/15">
+                    <p className="text-xs uppercase tracking-wider text-cyan-200">
+                      Total Weekly Gross Pay
+                    </p>
+                    <p className="mt-1 font-mono text-3xl font-extrabold text-white">
+                      $1,012.00
+                    </p>
+                    <p className="mt-1 text-xs text-slate-300">
+                      44.00 total hours ($880.00 regular + $132.00 overtime).
+                    </p>
+                  </div>
+                </div>
+
+                <div className="p-8 sm:p-10 lg:col-span-7">
+                  <h3 className="text-sm font-bold uppercase tracking-wider text-[#102B4C]">
+                    Weekly Timesheet Breakdown
+                  </h3>
+                  <div className="mt-4 divide-y divide-slate-100">
+                    {EXAMPLE_ROWS.map((row) => (
+                      <div
+                        key={row.label}
+                        className="flex flex-wrap items-center justify-between gap-2 py-3.5"
+                      >
+                        <div>
+                          <p className="text-sm font-semibold text-[#102B4C]">
+                            {row.label}
+                          </p>
+                          <p className="font-mono text-xs text-slate-500">
+                            {row.math}
+                          </p>
+                        </div>
+                        <p className="font-mono text-lg font-bold tabular-nums text-[#2563EB]">
+                          {row.result}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Frequently Asked Questions */}
+        <section className="border-t border-slate-100 bg-white py-16 sm:py-20">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <div className="text-center">
               <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
@@ -232,7 +335,7 @@ export default function TimeCardPage() {
               {FAQS.map((faq) => (
                 <article
                   key={faq.question}
-                  className="rounded-2xl border border-slate-200/90 bg-white p-6"
+                  className="rounded-2xl border border-slate-200/90 bg-slate-50/40 p-6"
                 >
                   <h3 className="text-base font-bold text-[#102B4C]">
                     {faq.question}

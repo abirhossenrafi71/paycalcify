@@ -1,4 +1,5 @@
 import { Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -13,9 +14,46 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "PayCalcify | Your Work. Your Pay. Simplified.",
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
+  title: {
+    default:
+      "PayCalcify — Free U.S. Hourly, Salary, Overtime & Work Hours Calculators",
+    template: "%s",
+  },
   description:
-    "Free online wage, salary, overtime, and work-hour calculators built for U.S. workers. Convert hourly wages, track shift time, and plan weekly or biweekly paychecks.",
+    "Free U.S. wage, salary, overtime, work hours, time card, weekly, and biweekly gross pay calculators for hourly workers, employees, freelancers, and job seekers.",
+  keywords: [
+    "pay calculator",
+    "hourly to salary calculator",
+    "salary to hourly calculator",
+    "overtime pay calculator",
+    "work hours calculator",
+    "time card calculator",
+    "weekly pay calculator",
+    "biweekly pay calculator",
+    "US wage converter",
+  ],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+  },
+  manifest: "/manifest.webmanifest",
 };
 
 export default function RootLayout({ children }) {
@@ -30,3 +68,10 @@ export default function RootLayout({ children }) {
     </html>
   );
 }
+export const metadata = {
+  // তোমার আগের metadata অপরিবর্তিত রাখবে
+
+  verification: {
+    google: "YOUR_UNIQUE_CODE",
+  },
+};

@@ -9,13 +9,21 @@ import {
 import BiweeklyPayCalculator from "@/components/BiweeklyPayCalculator";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title:
     "Biweekly Pay Calculator - Free 14-Day Paycheck & Gross Income Calculator | PayCalcify",
   description:
-    "Calculate your 14-day biweekly gross paycheck including regular pay, overtime earnings, estimated monthly income, and annual gross salary (26 pay periods).",
-};
+    "Calculate your 14-day biweekly gross paycheck including regular pay, overtime earnings, estimated monthly income, and 26-period annual gross salary.",
+  path: "/calculators/biweekly-pay",
+  keywords: [
+    "biweekly pay calculator",
+    "14 day paycheck calculator",
+    "26 pay periods calculator",
+    "biweekly gross pay",
+  ],
+});
 
 const FORMULAS = [
   {

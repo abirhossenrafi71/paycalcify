@@ -98,6 +98,14 @@ export default function Footer() {
               </li>
               <li>
                 <Link
+                  href="/#faq"
+                  className="text-slate-400 transition-colors hover:text-sky-300"
+                >
+                  FAQ
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/#about"
                   className="text-slate-400 transition-colors hover:text-sky-300"
                 >

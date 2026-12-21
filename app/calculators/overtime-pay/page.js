@@ -11,12 +11,20 @@ import {
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import OvertimePayCalculator from "@/components/OvertimePayCalculator";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "Overtime Pay Calculator - Free Weekly Overtime Calculator | PayCalcify",
   description:
-    "Calculate regular pay, overtime earnings and total weekly gross pay with PayCalcify's free overtime pay calculator.",
-};
+    "Calculate regular pay, 1.5x or 2.0x overtime earnings, and total weekly gross pay with PayCalcify's free U.S. overtime pay calculator.",
+  path: "/calculators/overtime-pay",
+  keywords: [
+    "overtime pay calculator",
+    "time and a half calculator",
+    "1.5x overtime calculator",
+    "weekly overtime pay",
+  ],
+});
 
 const FORMULAS = [
   {

@@ -2,8 +2,8 @@ import { ArrowRight, CheckCircle2, Sparkles } from "lucide-react";
 import SalaryPreviewCard from "./SalaryPreviewCard";
 
 const HERO_HIGHLIGHTS = [
-  "100% Free to Use",
-  "Built for U.S. Pay Schedules",
+  "100% Free U.S. Tools",
+  "Instant Browser Math",
   "No Sign-Up Required",
 ];
 
@@ -29,19 +29,19 @@ export default function HeroSection() {
               <span>Your Work. Your Pay. Simplified.</span>
             </div>
 
-            <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-[#0B1F3A] sm:text-5xl lg:text-[3.25rem] lg:leading-[1.12]">
+            <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-[#0B1F3A] sm:text-5xl lg:text-[3.2rem] lg:leading-[1.12]">
               Know What Every{" "}
               <span className="bg-gradient-to-r from-blue-700 to-sky-500 bg-clip-text text-transparent">
-                Hour and Paycheck
+                Hour, Overtime Shift &amp; Paycheck
               </span>{" "}
               Is Worth.
             </h1>
 
             <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
-              PayCalcify is a free online calculator suite built for U.S.
-              workers. Convert hourly wages to annual salary, estimate overtime
-              at 1.5×, track shift hours, and plan weekly or biweekly paychecks
-              with clean, transparent math.
+              PayCalcify gives U.S. hourly workers, salaried employees,
+              freelancers, and job seekers free, accurate calculators to convert
+              hourly wages and annual salaries, estimate overtime pay, sum shift
+              hours, and plan weekly or biweekly gross paychecks.
             </p>
 
             <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
@@ -79,7 +79,7 @@ export default function HeroSection() {
             </ul>
           </div>
 
-          {/* Right column: Attractive Salary Calculator Preview Card */}
+          {/* Right column: Salary Calculator Preview Card */}
           <div className="lg:col-span-6">
             <SalaryPreviewCard />
           </div>

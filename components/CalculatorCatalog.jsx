@@ -41,6 +41,13 @@ export default function CalculatorCatalog() {
     };
   }, []);
 
+  const activeCategoryMeta = useMemo(
+    () =>
+      CALCULATOR_CATEGORIES.find((cat) => cat.id === activeCategory) ||
+      CALCULATOR_CATEGORIES[0],
+    [activeCategory]
+  );
+
   const filteredTools = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
 
@@ -75,14 +82,15 @@ export default function CalculatorCatalog() {
         {/* Section header */}
         <div className="mx-auto max-w-2xl text-center">
           <span className="inline-flex items-center rounded-full bg-blue-50 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-blue-700 ring-1 ring-blue-200/80">
-            Calculator Suite
+            Free Calculator Suite
           </span>
           <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#0B1F3A] sm:text-4xl">
-            Pay &amp; Time Calculators Built for Clarity
+            U.S. Pay &amp; Work Hours Calculators
           </h2>
           <p className="mt-3 text-base text-slate-600 sm:text-lg">
-            Explore our core U.S. wage, overtime, and work-hour tools. Filter by
-            category or search by keyword to find what you need.
+            Compare job offers, calculate overtime, log daily time cards, and
+            estimate weekly or biweekly paychecks. Search or filter by category
+            below.
           </p>
         </div>
 
@@ -130,17 +138,19 @@ export default function CalculatorCatalog() {
                   type="button"
                   onClick={() => setActiveCategory(category.id)}
                   aria-pressed={isActive}
-                  className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-1 ${isActive
+                  className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-1 ${
+                    isActive
                       ? "bg-[#0B1F3A] text-white shadow-sm"
                       : "border border-slate-200 bg-slate-50 text-slate-600 hover:border-blue-200 hover:bg-blue-50/60 hover:text-[#0B1F3A]"
-                    }`}
+                  }`}
                 >
                   <span>{category.label}</span>
                   <span
-                    className={`rounded-full px-2 py-0.5 text-xs font-bold tabular-nums ${isActive
+                    className={`rounded-full px-2 py-0.5 text-xs font-bold tabular-nums ${
+                      isActive
                         ? "bg-white/15 text-sky-200"
                         : "bg-white text-slate-500 ring-1 ring-slate-200/70"
-                      }`}
+                    }`}
                   >
                     {count}
                   </span>
@@ -150,28 +160,33 @@ export default function CalculatorCatalog() {
           </div>
         </div>
 
-        {/* Result summary bar */}
-        <div className="mt-5 flex items-center justify-between text-sm text-slate-500">
-          <p>
-            Showing{" "}
-            <span className="font-semibold text-[#0B1F3A] tabular-nums">
-              {filteredTools.length}
-            </span>{" "}
-            of{" "}
-            <span className="font-semibold text-[#0B1F3A] tabular-nums">
-              {CALCULATOR_TOOLS.length}
-            </span>{" "}
-            calculators
+        {/* Category description & result summary bar */}
+        <div className="mt-5 flex flex-col justify-between gap-2 text-sm text-slate-600 sm:flex-row sm:items-center">
+          <p className="max-w-2xl text-slate-600">
+            {activeCategoryMeta.description}
           </p>
-          {(searchQuery || activeCategory !== "all") && (
-            <button
-              type="button"
-              onClick={handleResetFilters}
-              className="font-medium text-blue-700 transition-colors hover:text-blue-900"
-            >
-              Reset filters
-            </button>
-          )}
+          <div className="flex shrink-0 items-center gap-4 text-slate-500">
+            <p>
+              Showing{" "}
+              <span className="font-semibold text-[#0B1F3A] tabular-nums">
+                {filteredTools.length}
+              </span>{" "}
+              of{" "}
+              <span className="font-semibold text-[#0B1F3A] tabular-nums">
+                {CALCULATOR_TOOLS.length}
+              </span>{" "}
+              calculators
+            </p>
+            {(searchQuery || activeCategory !== "all") && (
+              <button
+                type="button"
+                onClick={handleResetFilters}
+                className="font-semibold text-blue-700 transition-colors hover:text-blue-900"
+              >
+                Reset filters
+              </button>
+            )}
+          </div>
         </div>
 
         {/* Calculator cards grid or empty state */}
@@ -190,10 +205,11 @@ export default function CalculatorCatalog() {
                         <IconComponent className="h-5 w-5" aria-hidden="true" />
                       </div>
                       <span
-                        className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold ${isPay
+                        className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold ${
+                          isPay
                             ? "bg-blue-50 text-blue-700 ring-1 ring-blue-200/70"
                             : "bg-sky-50 text-sky-800 ring-1 ring-sky-200/80"
-                          }`}
+                        }`}
                       >
                         {tool.category}
                       </span>
@@ -209,17 +225,17 @@ export default function CalculatorCatalog() {
                   </div>
 
                   <div className="mt-6 border-t border-slate-100 pt-4">
-                    <div className="flex items-center justify-center ">
-                      {/* <span className="truncate font-mono text-xs text-slate-500">
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="truncate font-mono text-xs text-slate-500">
                         {tool.formulaHint}
-                      </span> */}
+                      </span>
                       {isLive ? (
-                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#2563EB]/10 px-10 py-5 text-xs font-semibold text-[#2563EB] transition-colors group-hover:bg-[#2563EB] group-hover:text-white ">
+                        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#2563EB]/10 px-3.5 py-2 text-xs font-semibold text-[#2563EB] transition-colors group-hover:bg-[#2563EB] group-hover:text-white">
                           Open Tool
                           <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                         </span>
                       ) : (
-                        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-slate-100 px-10 py-5 text-xs font-semibold text-slate-700">
+                        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-slate-100 px-3.5 py-2 text-xs font-semibold text-slate-700">
                           <span
                             className="h-1.5 w-1.5 rounded-full bg-sky-500"
                             aria-hidden="true"

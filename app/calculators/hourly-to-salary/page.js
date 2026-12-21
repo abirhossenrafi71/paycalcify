@@ -10,12 +10,20 @@ import {
 import Footer from "@/components/Footer";
 import HourlyToSalaryCalculator from "@/components/HourlyToSalaryCalculator";
 import Navbar from "@/components/Navbar";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "Hourly to Salary Calculator - Free Wage Converter | PayCalcify",
   description:
-    "Convert your hourly wage into annual salary, monthly pay, biweekly pay and weekly earnings with PayCalcify's free hourly to salary calculator.",
-};
+    "Convert your hourly wage into annual salary, monthly pay, biweekly pay, and weekly gross earnings with PayCalcify's free U.S. hourly to salary calculator.",
+  path: "/calculators/hourly-to-salary",
+  keywords: [
+    "hourly to salary calculator",
+    "hourly wage to annual salary",
+    "2080 hours salary",
+    "gross pay converter",
+  ],
+});
 
 const FORMULAS = [
   {
@@ -183,15 +191,18 @@ export default function HourlyToSalaryPage() {
             <div className="max-w-2xl">
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
                 <BookOpen className="h-4 w-4" aria-hidden="true" />
-                Methodology
+                Guide &amp; Methodology
               </div>
               <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#102B4C] sm:text-3xl">
                 How to Calculate Annual Salary from an Hourly Wage
               </h2>
               <p className="mt-3 text-base text-slate-600">
-                PayCalcify computes estimated gross pay before taxes using
-                standard U.S. payroll formulas. Daily pay assumes a five-day
-                workweek.
+                Enter your base hourly rate, average hours worked per week, and
+                paid weeks per year to see your estimated gross pay before
+                taxes. U.S. job offers commonly assume 40 hours per week for 52
+                weeks (2,080 hours), though lowering weeks per year lets you
+                model unpaid time off or seasonal schedules. Daily pay assumes a
+                five-day workweek.
               </p>
             </div>
 

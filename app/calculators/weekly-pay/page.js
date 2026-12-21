@@ -9,13 +9,33 @@ import {
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import WeeklyPayCalculator from "@/components/WeeklyPayCalculator";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title:
     "Weekly Pay Calculator - Free Weekly Gross Pay & Overtime Calculator | PayCalcify",
   description:
-    "Calculate your weekly gross pay across Monday through Sunday working hours, including regular pay, overtime earnings, and optional weekend premiums.",
-};
+    "Calculate your weekly gross paycheck across Monday through Sunday working hours, including regular pay, overtime earnings, and optional weekend premiums.",
+  path: "/calculators/weekly-pay",
+  keywords: [
+    "weekly pay calculator",
+    "weekly paycheck calculator",
+    "weekend differential pay calculator",
+    "weekly gross pay",
+  ],
+});
+
+const EXAMPLE_ROWS = [
+  { label: "Tuesday–Friday (4 days × 8h)", math: "32.00 reg hrs × $20.00", result: "$640.00" },
+  { label: "Saturday Base Pay (8h)", math: "8.00 reg hrs × $20.00", result: "$160.00" },
+  {
+    label: "Saturday Weekend Differential (1.25×)",
+    math: "8.00 reg wknd hrs × +$5.00/hr",
+    result: "$40.00",
+  },
+  { label: "Overtime Pay (0h)", math: "Total = 40.00 hrs (≤ 40h)", result: "$0.00" },
+  { label: "Total Weekly Gross Pay", math: "$800.00 reg + $40.00 wknd", result: "$840.00" },
+];
 
 const CALCULATION_RULES = [
   {
@@ -201,8 +221,74 @@ export default function WeeklyPayPage() {
           </div>
         </section>
 
-        {/* FAQ Section */}
+        {/* Worked Example Section */}
         <section className="border-t border-slate-100 bg-[#F8FAFC] py-16 sm:py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-sm">
+              <div className="grid lg:grid-cols-12">
+                <div className="bg-[#102B4C] p-8 text-white sm:p-10 lg:col-span-5">
+                  <span className="inline-flex rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-cyan-300 ring-1 ring-white/15">
+                    Worked Example
+                  </span>
+                  <h2 className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">
+                    Tue–Sat 40-Hour Schedule with 1.25× Weekend Pay
+                  </h2>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+                    Suppose you earn{" "}
+                    <strong className="text-white">$20.00 per hour</strong> and
+                    work 8 hours per day Tuesday through Saturday (40 total
+                    hours) with a{" "}
+                    <strong className="text-white">
+                      1.25× weekend multiplier
+                    </strong>
+                    . Only the extra +$5.00/hr differential is added on
+                    Saturday so base pay is never double-counted.
+                  </p>
+                  <div className="mt-6 rounded-2xl bg-white/10 p-4 ring-1 ring-white/15">
+                    <p className="text-xs uppercase tracking-wider text-cyan-200">
+                      Total Weekly Gross Pay
+                    </p>
+                    <p className="mt-1 font-mono text-3xl font-extrabold text-white">
+                      $840.00
+                    </p>
+                    <p className="mt-1 text-xs text-slate-300">
+                      $800.00 regular pay + $40.00 weekend premium before taxes.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="p-8 sm:p-10 lg:col-span-7">
+                  <h3 className="text-sm font-bold uppercase tracking-wider text-[#102B4C]">
+                    Weekly Earnings Breakdown
+                  </h3>
+                  <div className="mt-4 divide-y divide-slate-100">
+                    {EXAMPLE_ROWS.map((row) => (
+                      <div
+                        key={row.label}
+                        className="flex flex-wrap items-center justify-between gap-2 py-3.5"
+                      >
+                        <div>
+                          <p className="text-sm font-semibold text-[#102B4C]">
+                            {row.label}
+                          </p>
+                          <p className="font-mono text-xs text-slate-500">
+                            {row.math}
+                          </p>
+                        </div>
+                        <p className="font-mono text-lg font-bold tabular-nums text-[#2563EB]">
+                          {row.result}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ Section */}
+        <section className="border-t border-slate-100 bg-white py-16 sm:py-20">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
             <div className="text-center">
               <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
@@ -222,7 +308,7 @@ export default function WeeklyPayPage() {
               {FAQS.map((faq) => (
                 <article
                   key={faq.question}
-                  className="rounded-2xl border border-slate-200/90 bg-white p-6"
+                  className="rounded-2xl border border-slate-200/90 bg-slate-50/40 p-6"
                 >
                   <h3 className="text-base font-bold text-[#102B4C]">
                     {faq.question}
