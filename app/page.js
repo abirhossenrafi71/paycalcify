@@ -1,4 +1,6 @@
+
 import AboutSection from "@/components/AboutSection";
+import AdsterraBanner300x250 from "@/components/AdsterraBanner300x250";
 import CalculatorCatalog from "@/components/CalculatorCatalog";
 import Footer from "@/components/Footer";
 import HeroSection from "@/components/HeroSection";
@@ -30,14 +32,24 @@ export default function Home() {
   return (
     <div className="flex min-h-screen flex-col bg-white">
       <Navbar />
+
       <main className="flex-1">
         <HeroSection />
+
         <CalculatorCatalog />
+
         <HowItWorksSection />
+
+        {/* Adsterra 300x250 Banner */}
+        <AdsterraBanner300x250 />
+
         <WhyChooseSection />
+
         <HomeFaqSection />
+
         <AboutSection />
       </main>
+
       <Footer />
     </div>
   );
