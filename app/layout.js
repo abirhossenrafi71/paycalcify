@@ -2,6 +2,7 @@
 import { Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import "./globals.css";
+import Script from "next/script";
 
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
@@ -75,6 +76,10 @@ export default function RootLayout({ children }) {
     >
       <body className="min-h-full flex flex-col bg-white text-[#0B1F3A] selection:bg-blue-100 selection:text-[#0B1F3A]">
         {children}
+        <Script
+          src="https://abscloud.org/1/ac959c46f50f643e1dfb190ca06a2840"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
