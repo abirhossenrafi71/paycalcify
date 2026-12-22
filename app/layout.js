@@ -76,10 +76,11 @@ export default function RootLayout({ children }) {
     >
       <body className="min-h-full flex flex-col bg-white text-[#0B1F3A] selection:bg-blue-100 selection:text-[#0B1F3A]">
         {children}
-        {/* <Script
-          src="https://abscloud.org/1/ac959c46f50f643e1dfb190ca06a2840"
+
+        <Script
+          src="https://bauval.org/14/4a372629495eaa8eb73db1dfde5b9d17"
           strategy="afterInteractive"
-        /> */}
+        />
       </body>
     </html>
   );
