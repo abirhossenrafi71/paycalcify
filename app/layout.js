@@ -2,7 +2,7 @@
 import { Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import "./globals.css";
-import Script from "next/script";
+import Script from "next/script";s
 
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
@@ -76,7 +76,18 @@ export default function RootLayout({ children }) {
     >
       <body className="min-h-full flex flex-col bg-white text-[#0B1F3A] selection:bg-blue-100 selection:text-[#0B1F3A]">
         {children}
-
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-HRZXSPRWZ6"
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-HRZXSPRWZ6');
+  `}
+        </Script>
         <Script
           src="https://bauval.org/14/4a372629495eaa8eb73db1dfde5b9d17"
           strategy="afterInteractive"
