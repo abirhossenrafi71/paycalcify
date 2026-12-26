@@ -11,7 +11,8 @@ const NAV_LINKS = [
   { label: "Preview", href: "/#preview" },
   { label: "Why PayCalcify", href: "/#why-paycalcify" },
   { label: "FAQ", href: "/#faq" },
-  { label: "About", href: "/#about" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export default function Navbar() {

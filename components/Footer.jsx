@@ -106,10 +106,18 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="/#about"
+                  href="/about"
                   className="text-slate-400 transition-colors hover:text-sky-300"
                 >
                   About PayCalcify
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/contact"
+                  className="text-slate-400 transition-colors hover:text-sky-300"
+                >
+                  Contact Us
                 </Link>
               </li>
             </ul>
