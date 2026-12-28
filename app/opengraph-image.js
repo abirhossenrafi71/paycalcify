@@ -111,7 +111,7 @@ export default function OpenGraphImage() {
             color: "#94A3B8",
           }}
         >
-          <span>paycalcify.com</span>
+          <span>paycalcify.vercel.app</span>
           <span style={{ color: "#7DD3FC" }}>
             Transparent Gross Pre-Tax Pay Estimates
           </span>
