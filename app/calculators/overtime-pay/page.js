@@ -1,30 +1,52 @@
 import Link from "next/link";
 import {
+  ArrowRight,
   ArrowRightLeft,
   BookOpen,
   ChevronRight,
   ExternalLink,
   HelpCircle,
+  ListChecks,
   Scale,
   TrendingUp,
 } from "lucide-react";
 import Footer from "@/components/Footer";
+import JsonLd from "@/components/JsonLd";
 import Navbar from "@/components/Navbar";
 import OvertimePayCalculator from "@/components/OvertimePayCalculator";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildCalculatorJsonLd, buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "Overtime Pay Calculator - Free Weekly Overtime Calculator | PayCalcify",
+  title: "Overtime Pay Calculator - 1.5x & 2.0x Weekly Estimator | PayCalcify",
   description:
-    "Calculate regular pay, 1.5x or 2.0x overtime earnings, and total weekly gross pay with PayCalcify's free U.S. overtime pay calculator.",
+    "Calculate regular wages, time-and-a-half (1.5x) or double-time (2.0x) overtime pay, and weekly gross pay before taxes with FLSA context for U.S. workers.",
   path: "/calculators/overtime-pay",
   keywords: [
     "overtime pay calculator",
     "time and a half calculator",
-    "1.5x overtime calculator",
-    "weekly overtime pay",
+    "1.5x overtime pay",
+    "double time pay calculator",
+    "FLSA 40 hour overtime estimator",
   ],
 });
+
+const HOW_TO_STEPS = [
+  {
+    step: "1. Enter Rate & Total Weekly Hours",
+    detail:
+      "Input your regular hourly rate (for example, $20.00/hr) and the total hours worked during the workweek—or select a preset such as 50h or 55h.",
+  },
+  {
+    step: "2. Confirm Threshold & Multiplier",
+    detail:
+      "Keep the standard 40-hour regular threshold (or adjust it for custom schedules) and pick 1.5x time-and-a-half, 2.0x double-time, or any decimal multiplier.",
+  },
+  {
+    step: "3. Review Regular vs. Overtime Pay",
+    detail:
+      "Check your exact straight-time hours, overtime hours, overtime hourly rate, and combined gross weekly paycheck before tax withholdings.",
+  },
+];
 
 const FORMULAS = [
   {
@@ -80,16 +102,28 @@ const EXAMPLE_ROWS = [
   },
 ];
 
+const OT_SCENARIOS = [
+  { scenario: "Standard 40h Week (No OT)", hours: "40 reg + 0 OT", mult: "—", reg: "$800.00", ot: "$0.00", total: "$800.00" },
+  { scenario: "Moderate Overtime (45h)", hours: "40 reg + 5 OT", mult: "1.5× ($30/hr)", reg: "$800.00", ot: "$150.00", total: "$950.00" },
+  { scenario: "Standard Overtime (50h)", hours: "40 reg + 10 OT", mult: "1.5× ($30/hr)", reg: "$800.00", ot: "$300.00", total: "$1,100.00" },
+  { scenario: "Double-Time Scenario (50h)", hours: "40 reg + 10 OT", mult: "2.0× ($40/hr)", reg: "$800.00", ot: "$400.00", total: "$1,200.00" },
+];
+
 const FAQS = [
   {
-    question: "How is 1.5x overtime pay calculated?",
+    question: "How is 1.5x time-and-a-half overtime pay calculated?",
     answer:
-      "Multiply your regular hourly rate by 1.5 to find your overtime hourly rate, then multiply that rate by the number of overtime hours worked beyond your regular hours threshold.",
+      "Multiply your regular hourly rate by 1.5 to find your overtime hourly rate (for example, $20.00 × 1.5 = $30.00/hr), then multiply that rate by the number of overtime hours worked beyond your regular hours threshold.",
   },
   {
     question: "Does every U.S. worker receive overtime pay after 40 hours?",
     answer:
-      "No. Under the federal Fair Labor Standards Act (FLSA), overtime applies to covered nonexempt employees. Certain job classifications are exempt, and some industries or states follow different thresholds or rules.",
+      "No. Under the federal Fair Labor Standards Act (FLSA), overtime applies to covered nonexempt employees. Certain job classifications are exempt, and some industries or states follow different daily or weekly thresholds.",
+  },
+  {
+    question: "How do I estimate biweekly pay if I regularly work overtime?",
+    answer:
+      "Use this calculator to check a single 7-day workweek, or switch to the PayCalcify Biweekly Pay Calculator to enter regular weekly hours and weekly overtime hours across a 14-day pay period.",
   },
   {
     question: "What happens if I enter 40 total hours or fewer?",
@@ -99,7 +133,7 @@ const FAQS = [
   {
     question: "Can I use a custom overtime multiplier besides 1.5x or 2.0x?",
     answer:
-      "Yes. You can click the 1.5x or 2.0x quick buttons or type any positive decimal multiplier directly into the Overtime Multiplier field to model employer-specific or double-time scenarios.",
+      "Yes. You can click the 1.5x or 2.0x quick buttons or type any positive decimal multiplier directly into the Overtime Multiplier field to model employer-specific or holiday-rate scenarios.",
   },
   {
     question: "Does this calculator deduct taxes or determine legal eligibility?",
@@ -108,9 +142,39 @@ const FAQS = [
   },
 ];
 
+const RELATED_TOOLS = [
+  {
+    title: "Weekly Pay Calculator",
+    href: "/calculators/weekly-pay",
+    desc: "Enter Monday–Sunday daily hours separately and add optional non-stacking weekend premiums.",
+  },
+  {
+    title: "Time Card Calculator",
+    href: "/calculators/time-card",
+    desc: "Log exact clock-in, clock-out, unpaid break, and split-shift entries for your workweek.",
+  },
+  {
+    title: "Biweekly Pay Calculator",
+    href: "/calculators/biweekly-pay",
+    desc: "Project 14-day gross paychecks and annualized income with recurring weekly overtime.",
+  },
+  {
+    title: "Hourly to Salary Calculator",
+    href: "/calculators/hourly-to-salary",
+    desc: "See what your base hourly wage equals over a full 52-week U.S. work year.",
+  },
+];
+
 export default function OvertimePayPage() {
   return (
     <div className="flex min-h-screen flex-col bg-white">
+      <JsonLd
+        data={buildCalculatorJsonLd({
+          name: "Overtime Pay Calculator",
+          description: metadata.description,
+          path: "/calculators/overtime-pay",
+        })}
+      />
       <Navbar />
 
       <main className="flex-1">
@@ -161,61 +225,32 @@ export default function OvertimePayPage() {
                 Overtime Pay Calculator
               </h1>
               <p className="mt-3 text-base leading-relaxed text-slate-600 sm:text-lg">
-                Estimate your regular weekly pay, overtime hourly rate,
-                overtime pay, and total weekly gross earnings using a simplified
-                hourly-rate calculation.
+                Calculate straight-time regular pay, 1.5x time-and-a-half or
+                2.0x double-time overtime earnings, and total weekly gross pay
+                before taxes based on your hours and weekly threshold.
               </p>
 
               <div className="mt-4 flex flex-wrap gap-2.5">
                 <Link
-                  href="/calculators/hourly-to-salary"
+                  href="/calculators/weekly-pay"
                   className="inline-flex items-center gap-2 rounded-xl border border-blue-200/80 bg-white px-3.5 py-2 text-xs font-semibold text-[#102B4C] shadow-xs transition-colors hover:border-[#2563EB]/50 hover:bg-blue-50/60 hover:text-[#2563EB]"
                 >
-                  <ArrowRightLeft
-                    className="h-3.5 w-3.5 text-[#2563EB]"
-                    aria-hidden="true"
-                  />
-                  Hourly to Salary Calculator
-                </Link>
-                <Link
-                  href="/calculators/salary-to-hourly"
-                  className="inline-flex items-center gap-2 rounded-xl border border-blue-200/80 bg-white px-3.5 py-2 text-xs font-semibold text-[#102B4C] shadow-xs transition-colors hover:border-[#2563EB]/50 hover:bg-blue-50/60 hover:text-[#2563EB]"
-                >
-                  <ArrowRightLeft
-                    className="h-3.5 w-3.5 text-[#2563EB]"
-                    aria-hidden="true"
-                  />
-                  Salary to Hourly Calculator
-                </Link>
-                <Link
-                  href="/calculators/work-hours"
-                  className="inline-flex items-center gap-2 rounded-xl border border-blue-200/80 bg-white px-3.5 py-2 text-xs font-semibold text-[#102B4C] shadow-xs transition-colors hover:border-[#2563EB]/50 hover:bg-blue-50/60 hover:text-[#2563EB]"
-                >
-                  <ArrowRightLeft
-                    className="h-3.5 w-3.5 text-[#2563EB]"
-                    aria-hidden="true"
-                  />
-                  Work Hours Calculator
+                  <ArrowRightLeft className="h-3.5 w-3.5 text-[#2563EB]" aria-hidden="true" />
+                  Weekly Pay Calculator
                 </Link>
                 <Link
                   href="/calculators/time-card"
                   className="inline-flex items-center gap-2 rounded-xl border border-blue-200/80 bg-white px-3.5 py-2 text-xs font-semibold text-[#102B4C] shadow-xs transition-colors hover:border-[#2563EB]/50 hover:bg-blue-50/60 hover:text-[#2563EB]"
                 >
-                  <ArrowRightLeft
-                    className="h-3.5 w-3.5 text-[#2563EB]"
-                    aria-hidden="true"
-                  />
+                  <ArrowRightLeft className="h-3.5 w-3.5 text-[#2563EB]" aria-hidden="true" />
                   Time Card Calculator
                 </Link>
                 <Link
-                  href="/calculators/weekly-pay"
+                  href="/calculators/biweekly-pay"
                   className="inline-flex items-center gap-2 rounded-xl border border-blue-200/80 bg-white px-3.5 py-2 text-xs font-semibold text-[#102B4C] shadow-xs transition-colors hover:border-[#2563EB]/50 hover:bg-blue-50/60 hover:text-[#2563EB]"
                 >
-                  <ArrowRightLeft
-                    className="h-3.5 w-3.5 text-[#2563EB]"
-                    aria-hidden="true"
-                  />
-                  Weekly Pay Calculator
+                  <ArrowRightLeft className="h-3.5 w-3.5 text-[#2563EB]" aria-hidden="true" />
+                  Biweekly Pay Calculator
                 </Link>
               </div>
             </div>
@@ -227,10 +262,41 @@ export default function OvertimePayPage() {
           </div>
         </section>
 
-        {/* How Overtime Pay Works & U.S. FLSA Context */}
+        {/* How to Use + How Overtime Pay Works & U.S. FLSA Context */}
         <section className="border-t border-slate-100 bg-white py-16 sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
+                <ListChecks className="h-4 w-4" aria-hidden="true" />
+                How to Use This Tool
+              </div>
+              <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#102B4C] sm:text-3xl">
+                How to Calculate Your Weekly Overtime Earnings
+              </h2>
+              <p className="mt-3 text-base leading-relaxed text-slate-600">
+                Use these three steps to split weekly hours into straight-time
+                and overtime pay—whether you are checking a paycheck, planning
+                extra shifts, or comparing 1.5x and 2.0x pay scenarios.
+              </p>
+            </div>
+
+            <div className="mt-8 grid gap-6 md:grid-cols-3">
+              {HOW_TO_STEPS.map((item) => (
+                <div
+                  key={item.step}
+                  className="rounded-2xl border border-slate-200/85 bg-slate-50/50 p-6"
+                >
+                  <h3 className="text-base font-bold text-[#102B4C]">
+                    {item.step}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
+                    {item.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-14 max-w-3xl">
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
                 <BookOpen className="h-4 w-4" aria-hidden="true" />
                 How Overtime Pay Works
@@ -241,7 +307,8 @@ export default function OvertimePayPage() {
               <p className="mt-3 text-base leading-relaxed text-slate-600">
                 Under the general federal Fair Labor Standards Act (FLSA) rule,
                 covered nonexempt employees generally receive at least 1.5 times
-                their regular rate of pay for hours worked over 40 in a workweek.
+                their regular rate of pay for hours worked over 40 in a single
+                workweek.
               </p>
             </div>
 
@@ -253,7 +320,7 @@ export default function OvertimePayPage() {
                 </div>
                 <div>
                   <h3 className="text-lg font-bold text-[#102B4C]">
-                    Important U.S. Overtime Considerations
+                    Key Assumptions &amp; U.S. Overtime Considerations
                   </h3>
                   <ul className="mt-3 space-y-2 text-sm leading-relaxed text-slate-700">
                     {FLSA_KEY_POINTS.map((point) => (
@@ -303,9 +370,9 @@ export default function OvertimePayPage() {
           </div>
         </section>
 
-        {/* Example Calculation Section */}
+        {/* Example Calculation & Comparison Table Section */}
         <section className="border-t border-slate-100 bg-[#F8FAFC] py-16 sm:py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-7xl space-y-10 px-4 sm:px-6 lg:px-8">
             <div className="overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-sm">
               <div className="grid lg:grid-cols-12">
                 <div className="bg-[#102B4C] p-8 text-white sm:p-10 lg:col-span-5">
@@ -366,6 +433,43 @@ export default function OvertimePayPage() {
                 </div>
               </div>
             </div>
+
+            {/* Overtime Multiplier Scenarios */}
+            <div className="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-sm sm:p-8">
+              <h2 className="text-xl font-bold text-[#102B4C] sm:text-2xl">
+                Overtime Pay Comparison at $20.00/hr (40h Regular Threshold)
+              </h2>
+              <p className="mt-2 text-sm text-slate-600">
+                See how extra hours and 1.5× vs. 2.0× multipliers impact weekly
+                gross pay before taxes.
+              </p>
+              <div className="mt-5 overflow-x-auto">
+                <table className="w-full min-w-[560px] text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-500">
+                      <th scope="col" className="py-3 pr-4">Schedule Scenario</th>
+                      <th scope="col" className="px-4 py-3">Hours Split</th>
+                      <th scope="col" className="px-4 py-3">OT Rate</th>
+                      <th scope="col" className="px-4 py-3">Regular Pay</th>
+                      <th scope="col" className="px-4 py-3">Overtime Pay</th>
+                      <th scope="col" className="py-3 pl-4 text-right">Weekly Gross</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 font-mono text-slate-700">
+                    {OT_SCENARIOS.map((row) => (
+                      <tr key={row.scenario} className="hover:bg-slate-50/80">
+                        <td className="py-3 pr-4 font-sans font-semibold text-[#102B4C]">{row.scenario}</td>
+                        <td className="px-4 py-3">{row.hours}</td>
+                        <td className="px-4 py-3">{row.mult}</td>
+                        <td className="px-4 py-3">{row.reg}</td>
+                        <td className="px-4 py-3">{row.ot}</td>
+                        <td className="py-3 pl-4 text-right font-bold text-[#2563EB]">{row.total}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -381,8 +485,8 @@ export default function OvertimePayPage() {
                 Frequently Asked Questions
               </h2>
               <p className="mt-3 text-base text-slate-600">
-                Common questions about calculating regular hours, overtime pay,
-                and U.S. overtime rules.
+                Common questions about calculating regular hours, 1.5x or 2.0x
+                overtime pay, and U.S. overtime conventions.
               </p>
             </div>
 
@@ -399,6 +503,41 @@ export default function OvertimePayPage() {
                     {faq.answer}
                   </p>
                 </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Related Calculators Internal Links */}
+        <section className="border-t border-slate-100 bg-[#F8FAFC] py-14 sm:py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <h2 className="text-xl font-bold text-[#102B4C] sm:text-2xl">
+              Related PayCalcify Calculators
+            </h2>
+            <p className="mt-1.5 text-sm text-slate-600">
+              Pair your overtime calculations with shift logging, weekly, and
+              biweekly gross pay estimators.
+            </p>
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {RELATED_TOOLS.map((tool) => (
+                <Link
+                  key={tool.href}
+                  href={tool.href}
+                  className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md"
+                >
+                  <div>
+                    <h3 className="text-sm font-bold text-[#102B4C] group-hover:text-[#2563EB]">
+                      {tool.title}
+                    </h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                      {tool.desc}
+                    </p>
+                  </div>
+                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#2563EB]">
+                    Open Calculator
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                  </span>
+                </Link>
               ))}
             </div>
           </div>

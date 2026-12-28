@@ -7,8 +7,9 @@ import HeroSection from "@/components/HeroSection";
 import HomeFaqSection from "@/components/HomeFaqSection";
 import HowItWorksSection from "@/components/HowItWorksSection";
 import Navbar from "@/components/Navbar";
+import JsonLd from "@/components/JsonLd";
 import WhyChooseSection from "@/components/WhyChooseSection";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildHomeJsonLd, buildPageMetadata } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
   title:
@@ -31,6 +32,7 @@ export const metadata = buildPageMetadata({
 export default function Home() {
   return (
     <div className="flex min-h-screen flex-col bg-white">
+      <JsonLd data={buildHomeJsonLd()} />
       <Navbar />
 
       <main className="flex-1">
@@ -41,7 +43,7 @@ export default function Home() {
         <HowItWorksSection />
 
         {/* Adsterra 300x250 Banner */}
-        <AdsterraBanner300x250 />
+        {/* <AdsterraBanner300x250 /> */}
 
         <WhyChooseSection />
 
