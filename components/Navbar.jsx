@@ -8,6 +8,7 @@ import { CALCULATOR_TOOLS } from "@/data/calculators";
 
 const NAV_LINKS = [
   { label: "Calculators", href: "/#calculators" },
+  { label: "Jobs", href: "/jobs" },
   { label: "Preview", href: "/#preview" },
   { label: "Why PayCalcify", href: "/#why-paycalcify" },
   { label: "FAQ", href: "/#faq" },

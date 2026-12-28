@@ -106,6 +106,14 @@ export default function Footer() {
               </li>
               <li>
                 <Link
+                  href="/jobs"
+                  className="text-slate-400 transition-colors hover:text-sky-300"
+                >
+                  USA Jobs Search
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/about"
                   className="text-slate-400 transition-colors hover:text-sky-300"
                 >
