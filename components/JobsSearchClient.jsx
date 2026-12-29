@@ -584,7 +584,7 @@ export default function JobsSearchClient() {
           {filtersOpen && (
             <div
               id="jobs-advanced-filters"
-              className="mt-4 space-y-5 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 sm:p-5"
+              className=" space-y-5 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 sm:p-5"
             >
               {/* Employment Type Checkboxes */}
               <div>
@@ -1094,7 +1094,7 @@ export default function JobsSearchClient() {
       {/* Job Details Modal */}
       {selectedJob && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+          className="fixed mt-15 inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby="job-modal-title"
