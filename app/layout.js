@@ -83,11 +83,14 @@ export default function RootLayout({ children }) {
         {/* Google Analytics */}
         <GoogleAnalytics gaId="G-HRZXSPRWZ6" />
 
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4955372354979258"
+          crossorigin="anonymous"></script>
+
         {/* Adsterra Social Bar */}
-        <Script
+        {/* <Script
           src="https://bauval.org/14/4a372629495eaa8eb73db1dfde5b9d17"
           strategy="afterInteractive"
-        />
+        /> */}
       </body>
     </html>
   );
