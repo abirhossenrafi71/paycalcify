@@ -1,4 +1,3 @@
-
 import { Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import { GoogleAnalytics } from "@next/third-parties/google";
@@ -21,7 +20,10 @@ export const metadata = {
   applicationName: SITE_NAME,
 
   verification: {
-    google: "MjxKntZGo1L3JlT7ja11NxJ-ciKVuS91Yjpla9lhguw",
+    google: [
+      "MjxKntZGo1L3JlT7ja11NxJ-ciKVuS91Yjpla9lhguw",
+      "tALuzKW_kMulrQWFYVMIdXQs1vsWmF99aZKbNiKbEhk",
+    ],
   },
 
   title: {
