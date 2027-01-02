@@ -18,6 +18,9 @@ export const metadata = buildPageMetadata({
     "Free, reliable U.S. work hours and pay calculators for hourly workers, salaried employees, freelancers, and job seekers. Convert wages, check overtime, and plan weekly or biweekly gross paychecks.",
   path: "/",
   keywords: [
+    "oklahoma vs wisconsin",
+    "arsenal vs ipswich town",
+    "gracie abrams",
     "PayCalcify",
     "hourly to salary calculator",
     "salary to hourly calculator",
@@ -26,6 +29,7 @@ export const metadata = buildPageMetadata({
     "time card calculator",
     "weekly pay calculator",
     "biweekly pay calculator",
+    
   ],
 });
 
